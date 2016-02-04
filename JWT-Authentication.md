@@ -60,7 +60,7 @@ Most of the requests follow the same flow, in this example explains how the logi
 
 1. The app does the login request to the Authentication Server using the proxy.
 2. If the credentials are ok, the AuthenticationServer returns a JWT.
-3. The proxy calls the updateToken method of the AuthProvider, then the AuthProvider creates/updates the token(check # Save token )
+3. The proxy calls the updateToken method of the AuthProvider, then the AuthProvider creates/updates the token(check [save token](#save-token))
 4. All the proxy requests can be configured to execute app callbacks, in this step if there is callback defined the AuthProvider executes it.
 5. The AuthProvider also triggers an event when the access token is updated, called tokenUpdated
 
