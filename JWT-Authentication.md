@@ -24,7 +24,7 @@ The storage flow explains how the token is stored in the application
 
 #### Save token
 
-![Save token flow](https://drive.google.com/file/d/0B4vW24tU9CKZVU5kTW1qVk0yXzA/view?usp=sharing)
+![Save token flow](http://www.hulilabs.com/wp-content/uploads/2016/02/storage-save.png)
 
 1. When the auth-provider gets a new Token, it updates the token in memory and then saves it in local storage.
 
@@ -43,3 +43,6 @@ More info: [https://developer.mozilla.org/en-US/docs/Web/Events/storage](Storage
 2. The web-storage is listening any change in the browser storage, if the browser triggers one, the web-storage will trigger a storage Event, works like a wrapper.
 
 3. The AuthProvider is subscribed to the web-storage storage event, so if the event is triggered, the AuthProvider updates the token in memory, and triggers the updatedToken event.
+
+
+***
