@@ -4,15 +4,14 @@ ju-shared provides the functionality to do authentication with JSON Web Tokens, 
 
 Those are the components involved in the JWT functionality:
 
-### token
+* token
+* auth-provider
+* proxy
+* refresh-token
+* web-storage
 
-### auth-provider
 
-### proxy
-
-### refresh-token
-
-### web-storage
+***
 
 ## How it works?
 
