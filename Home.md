@@ -2,5 +2,5 @@ Welcome to the ju-shared wiki!
 
 # Content:
 
-* JWT
+* [JSON Web Token Authentication](https://github.com/hulilabs/ju-shared/wiki/JWT-Authentication)
 
