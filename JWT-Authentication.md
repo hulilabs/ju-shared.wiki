@@ -47,3 +47,23 @@ More info: [https://developer.mozilla.org/en-US/docs/Web/Events/storage](Storage
 
 
 ***
+
+## Proxy 
+
+The proxy is a configurable library to make request to the Authentication Server
+
+Before start doing request, the application should have configured all the necessary settings for the Proxy, like the Authentication Server information(API endpoints) and the application key.
+
+Most of the requests follow the same flow, in this example explains how the login request works:
+
+![proxy requests flow](http://www.hulilabs.com/wp-content/uploads/2016/02/proxy-request.png )
+
+1. The app does the login request to the Authentication Server using the proxy.
+2. If the credentials are ok, the AuthenticationServer returns a JWT.
+3. The proxy calls the updateToken method of the AuthProvider, then the AuthProvider creates/updates the token(check # Save token )
+4. All the proxy requests can be configured to execute app callbacks, in this step if there is callback defined the AuthProvider executes it.
+5. The AuthProvider also triggers an event when the access token is updated, called tokenUpdated
+
+
+***
+
