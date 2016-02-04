@@ -66,3 +66,11 @@ Most of the requests follow the same flow, in this example explains how the logi
 
 ***
 
+## Signing requests
+
+Basically to sign a request the application just need to add the Access Token to the request Authorization header
+
+![sign requests](http://www.hulilabs.com/wp-content/uploads/2016/02/sign-requests.png )
+
+1. The app initializes the auth-provider, it must configure the authentication server API, app keys, redirectURL, etc
+2. The app initializes the base-proxy and binds the base-proxy with the auth-provider using the defaultBeforeMakingAjaxRequest function, this function is executed in all the ajax requests before doing the request. So all the proxies who inherit from the base-proxy are going to execute an auth-provider function that adds the token to the header if is necessary.
