@@ -74,3 +74,23 @@ Basically to sign a request the application just need to add the Access Token to
 
 1. The app initializes the auth-provider, it must configure the authentication server API, app keys, redirectURL, etc
 2. The app initializes the base-proxy and binds the base-proxy with the auth-provider using the defaultBeforeMakingAjaxRequest function, this function is executed in all the ajax requests before doing the request. So all the proxies who inherit from the base-proxy are going to execute an auth-provider function that adds the token to the header if is necessary.
+
+***
+
+## Routing Authentication
+
+If the app uses the ju-mvc framework, on each change of route the app must check if the authentication is valid(is optional can be configured in each route in the routes file).
+
+![routing authentication]( http://www.hulilabs.com/wp-content/uploads/2016/02/middleware.png )
+
+1. The app initializes the auth-provider, it must configure the authentication server API, app keys, redirectURL, etc
+2. The app initializes the Middleware service and adds the auth-provider middleware into the route phase 
+3. When the current route is changed, the page-manager executes all the defined middlewares for the route phase at the beginning of the handleRoute method, this method is the one in charge of the routing.
+
+When the auth-provider middleware is called by the page-manager, it checks if the route needs a token and if the token is valid:
+    * if the token is invalid, the app is redirected to the redirectURL(auth-provider property)
+    * if the token is valid, the page-manager continues with the regular flow(execution of the remaining middlewares and handleRoute).
+
+***
+
+## Refresh Token
