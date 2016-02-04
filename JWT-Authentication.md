@@ -5,7 +5,7 @@ ju-shared provides the functionality to do authentication with JSON Web Tokens, 
 Those are the components involved in the JWT functionality:
 
 ### token
-1. 
+
 ### auth-provider
 
 ### proxy
@@ -14,19 +14,22 @@ Those are the components involved in the JWT functionality:
 
 ### web-storage
 
-## Flows
+## How it works?
 
 ### Storage  
 
 The storage flow explains how the token is stored in the application
 
-#### Save token
-
-![Save token flow](http://www.hulilabs.com/wp-content/uploads/2016/02/storage-save.png)
+#### Save token  
+  
+![Save token flow](http://www.hulilabs.com/wp-content/uploads/2016/02/storage-save.png)  
 
 1. When the auth-provider gets a new Token, it updates the token in memory and then saves it in local storage.
 
 2. The web-storage library saves the token in local storage or in a cookie if the browser doesn't support it.
+
+
+***
 
 #### Storage Event
 
