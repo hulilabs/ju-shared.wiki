@@ -94,3 +94,16 @@ When the auth-provider middleware is called by the page-manager, it checks if th
 ***
 
 ## Refresh Token
+
+The refresh-token.js should be initiliazed just once per app. This process or timeout will be checking if the token should be updated(refreshToken workflow).
+
+![refresh token flow](http://www.hulilabs.com/wp-content/uploads/2016/02/refresh-token.png )
+
+1. Once the refresh-token is initialized, the process:
+  * Checks if the current token is valid.
+  * Checks the token expiration time, and depending on the remaining time:
+    - Sets a timeout to be executed a certain time before the token expiration. (constant: NEEDED_TIME_TO_REFRESH) and goes to step 1 again.
+    - Starts the refresh token process(next step).
+2. The proxy requests a new token to the Authentication Server then it sends the new token to the auth-provider.
+3. The auth-provider updates the token([Check storage documentation](#save-token)) and triggers the updatedToken event.
+4. The refresh-token is always listening for the tokenUpdated event of the auth-provider, if the event is triggered, the refresh-token service is restarted in order to update the process and start using the new token.
