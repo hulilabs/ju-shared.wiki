@@ -22,7 +22,10 @@ Those are the components involved in the JWT functionality:
 
 The storage flow explains how the token is stored in the application
 
+
 #### Save token
+
+
 
 ![Save token flow](http://www.hulilabs.com/wp-content/uploads/2016/02/storage-save.png)
 
@@ -30,9 +33,16 @@ The storage flow explains how the token is stored in the application
 
 2. The web-storage library saves the token in local storage or in a cookie if the browser doesn't support it.
 
-#### Event
+
+
+#### Storage Event
 
 Each time the access token is updated in the local storage, the app needs to update the token in all the open windows/tabs, this flow keeps the token updated between them.
+
+
+
+![storage event](http://www.hulilabs.com/wp-content/uploads/2016/02/storage-event.png)
+
 
 1. The browser triggers an event when a key is modified in the current domain.
 
