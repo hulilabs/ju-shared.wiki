@@ -1,4 +1,4 @@
-Wrapper library that exposes an API to interact with the browser local storage and falls back on cookies.
+Wrapper library that exposes an API to interact with the browser local storage.
 
 
 ## Content
@@ -13,8 +13,7 @@ Wrapper library that exposes an API to interact with the browser local storage a
 ```javascript
 /** constructor */
 
-var opts = {
-  useCookie : true, // Optional, default : false, - force the use of cookies instead of web storage 
+var opts = { 
   fireStorageEvent : true //Optional, default : true, - activates the listener of storage event
 }
 
@@ -56,15 +55,7 @@ webStorage.removeItem(key);
  * @returns {Boolean}
  */
 
-webStorage.getIsLocalStorageAvailable();
-
-
-/**
- * Indicates if the library is using native localStorage(true) or false if is using cookies
- * @returns {Boolean}
- */
-
-webStorage.isNativeSupport();
+webStorage.isLocalStorageAvailable();
 
 
 /**
