@@ -107,6 +107,8 @@ When the auth-provider middleware is called by the page-manager, it checks if th
     * if the token is invalid, the app is redirected to the redirectURL(auth-provider property)
     * if the token is valid, the page-manager continues with the regular flow(execution of the remaining middlewares and handleRoute).
 
+more details about the middleware : [ju-mvc](https://github.com/hulilabs/ju-mvc/wiki/middleware.js)
+
 ***
 
 ## Refresh Token
