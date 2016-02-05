@@ -2,7 +2,7 @@
 
 ju-shared provides the functionality to do authentication with JSON Web Tokens, to understand how it works we have the following documentation
 
-Contents:
+## Content:
 
 * [Main Components](#main-components)
 * [How it works](#how-it-works)
