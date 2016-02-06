@@ -55,7 +55,7 @@ webStorage.removeItem(key);
  * @returns {Boolean}
  */
 
-webStorage.isLocalStorageAvailable();
+webStorage.getIsLocalStorageAvailable();
 
 
 /**
